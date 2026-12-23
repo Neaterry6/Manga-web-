@@ -1,0 +1,12 @@
+{
+  "appId": "net.dconco.mangaverse",
+  "appName": "MangaVerse",
+  "webDir": "www",
+  "server": {
+    "url": "https://manga.brokenvzn.de5.net",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

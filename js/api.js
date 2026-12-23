@@ -50,7 +50,9 @@
      live data never depends on flaky public proxies. Until configured, the
      public proxy chain is used (site works out of the box). */
   const WORKER_KEY = "mv_worker_url";
-  const DEFAULT_WORKER = "https://broken-block-4d61.trusto2856.workers.dev";
+  // Our own worker (manga.brokenvzn.de5.net) proxies the manga APIs, so live
+  // data does not depend on public CORS proxies. It answers /proxy?url=...
+  const DEFAULT_WORKER = "https://manga.brokenvzn.de5.net";
   function workerUrl() {
     try {
       let u = (localStorage.getItem(WORKER_KEY) || "").trim().replace(/\/+$/, "");
@@ -68,7 +70,7 @@
   }
   const workerProxy = () => ({
     name: "worker",
-    wrap: (u) => workerUrl() + "/?url=" + encodeURIComponent(u),
+    wrap: (u) => workerUrl() + "/proxy?url=" + encodeURIComponent(u),
     unwrap: RAW,
   });
 

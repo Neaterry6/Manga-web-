@@ -1,11 +1,15 @@
 {
-  // MangaVerse: the SPA is served as static assets, so there is no worker
-  // script at all (an assets-only deploy cannot declare a binding).
+  // MangaVerse: the worker serves the app and proxies the manga APIs.
+  // run_worker_first is required, otherwise the asset handler answers / first
+  // and the proxy at /?url=... is never reached.
   "name": "manga-verse",
+  "main": "edge/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
   },
   "observability": { "enabled": true }
 }

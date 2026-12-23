@@ -226,11 +226,13 @@
 
     signup({ username, email, password, confirm }) {
       username = (username || "").trim();
-      email = (email || "").trim().toLowerCase();
+      // No email is asked for any more: the account is local to this device, so
+      // the username is the identifier. A placeholder keeps the stored record
+      // (and anything that reads user.email) valid.
+      email = (email || "").trim().toLowerCase() || (username.toLowerCase() + "@local");
 
       if (username.length < 3) throw new Error("Username must be at least 3 characters.");
       if (!/^[a-zA-Z0-9_]+$/.test(username)) throw new Error("Username can only contain letters, numbers and underscores.");
-      if (!EMAIL_RE.test(email)) throw new Error("Please enter a valid email address.");
       if ((password || "").length < 6) throw new Error("Password must be at least 6 characters.");
       if (password !== confirm) throw new Error("Passwords do not match.");
 

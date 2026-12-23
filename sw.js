@@ -4,7 +4,8 @@
 // v2: the paper redesign. A new name makes the old cache get dropped on
 // activate, so returning visitors actually see the new UI instead of the
 // shell they cached months ago.
-const CACHE = "mv-cache-v2";
+// v3: network-first, so a new deploy is never hidden behind an old cache.
+const CACHE = "mv-cache-v3";
 const ASSETS = [
   "/",
   "/index.html",
@@ -48,14 +49,21 @@ self.addEventListener("fetch", e => {
       e.request.url.startsWith("blob:")) {
     return;
   }
+  /*
+   * Network first, cache as the fallback.
+   *
+   * Cache-first meant a returning visitor kept the js and css they had
+   * cached, so every fix looked like it had not been deployed. Fresh content
+   * matters more than saving one request, and offline still works because the
+   * catch reads the cache.
+   */
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-      // Cache successful responses
+    fetch(e.request).then(res => {
       if (res.ok) {
         const clone = res.clone();
         caches.open(CACHE).then(cache => cache.put(e.request, clone));
       }
       return res;
-    }).catch(() => new Response("Offline", { status: 503 })))
+    }).catch(() => caches.match(e.request).then(cached => cached || new Response("Offline", { status: 503 })))
   );
 });

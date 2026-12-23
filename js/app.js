@@ -275,7 +275,7 @@
     try {
       if (Auth.features && Auth.features().signups === false) throw new Error("New sign-ups are currently disabled by an administrator.");
       if (btn) btn.disabled = true;
-      const res = await Auth.signupSmart({ username: f.username.value, email: f.email.value, password: f.password.value, confirm: f.confirm.value });
+      const res = await Auth.signupSmart({ username: f.username.value, password: f.password.value, confirm: f.confirm.value });
       if (res && res.needsConfirm) toast("Check your email to confirm your account, then log in.", "info");
       else toast("Account created — happy reading!", "success");
       closeAuth(); f.reset();

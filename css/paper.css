@@ -868,3 +868,16 @@ textarea:focus {
     color: var(--red);
   }
 }
+
+/* ------------------------------------------------------------------ drawer */
+/*
+ * The drawer lives inside the sticky header, so its z-index only counts within
+ * the header's stacking context. The backdrop (z 1150) was therefore painted
+ * OVER the drawer: you could see it through the dim layer but every tap hit
+ * the backdrop and closed it again, which read as 'the menu items do nothing'.
+ * Raising the header while the drawer is open puts the drawer back on top.
+ */
+body.drawer-open .nav { z-index: 1300; }
+body.drawer-open .drawer-backdrop { z-index: 1200; }
+body.drawer-open .nav-mobile { z-index: 1250; }
+.nav-mobile a, .nav-mobile button { pointer-events: auto; }

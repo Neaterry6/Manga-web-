@@ -1,0 +1,17 @@
+{
+  "name": "mangaverse-mobile",
+  "private": true,
+  "description": "Capacitor wrapper that turns MangaVerse into an Android app.",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  }
+}

@@ -1,0 +1,60 @@
+name: Build Android APK
+
+on:
+  push:
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # The runner image already ships the Android SDK; the setup-android
+      # action only reinstalls cmdline-tools and fails there.
+      - name: Use the preinstalled Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Add the Android platform
+        run: npx cap add android
+
+      - name: Sync web assets and config
+        run: npx cap sync android
+
+      - name: Generate the launcher icon and splash
+        run: npx capacitor-assets generate --android
+
+      - name: Build the APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Rename the APK
+        run: |
+          mkdir -p out
+          find android/app/build/outputs/apk -name '*.apk' -exec cp {} out/manga-verse.apk \;
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manga-verse-apk
+          path: mobile/out/manga-verse.apk
+          if-no-files-found: error

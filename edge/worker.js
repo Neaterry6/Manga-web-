@@ -1,0 +1,105 @@
+/**
+ * MangaVerse edge worker.
+ *
+ * Two jobs in one place:
+ *
+ *   1. Serve the app (static files come from the ASSETS binding).
+ *   2. Proxy the manga APIs and image CDNs, so live data does not depend on
+ *      public CORS proxies that break. The client already knows how to use a
+ *      worker: it calls `/?url=<encoded target>` (see js/api.js).
+ *
+ * Only an allow-list of hosts can be proxied, so this never becomes an open
+ * proxy that someone else can point anywhere.
+ */
+
+// Hosts the app legitimately needs. Add one only with a reason.
+const ALLOWED = [
+  // MangaDex: JSON API, cover and page images.
+  'api.mangadex.org',
+  'uploads.mangadex.org',
+  'mangadex.org',
+  // Comick: JSON API and its picture CDN.
+  'api.comick.fun',
+  'api.comick.io',
+  'meo.comick.pictures',
+  'meo3.comick.pictures',
+  // An image resizer the client uses for covers.
+  'images.weserv.nl',
+];
+
+function corsHeaders(extra) {
+  const headers = new Headers(extra || {});
+  headers.set('Access-Control-Allow-Origin', '*');
+  headers.set('Access-Control-Allow-Methods', 'GET,HEAD,POST,OPTIONS');
+  headers.set('Access-Control-Allow-Headers', '*');
+  headers.set('Access-Control-Max-Age', '86400');
+  return headers;
+}
+
+/** Proxy one request, with the host allow-list. */
+async function proxy(request, target) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  let url;
+  try {
+    url = new URL(target);
+  } catch {
+    return new Response('Bad target url.', { status: 400, headers: corsHeaders() });
+  }
+
+  if (!ALLOWED.some((host) => url.hostname === host || url.hostname.endsWith('.' + host))) {
+    return new Response('Host not allowed: ' + url.hostname, {
+      status: 403,
+      headers: corsHeaders({ 'Content-Type': 'text/plain' }),
+    });
+  }
+
+  // No Referer is forwarded on purpose: MangaDex's image CDN serves a
+  // "view on mangadex.org" placeholder when it sees an external one.
+  const upstream = new Request(url.toString(), {
+    method: request.method === 'POST' ? 'POST' : 'GET',
+    headers: { 'User-Agent': 'MangaVerse/1.0 (+cloudflare-worker)' },
+    redirect: 'follow',
+    body: request.method === 'POST' ? request.body : undefined,
+  });
+
+  let response;
+  try {
+    response = await fetch(upstream, { cf: { cacheTtl: 300, cacheEverything: true } });
+  } catch (e) {
+    return new Response('Upstream fetch failed: ' + e.message, {
+      status: 502,
+      headers: corsHeaders({ 'Content-Type': 'text/plain' }),
+    });
+  }
+
+  const headers = corsHeaders();
+  for (const name of ['Content-Type', 'Cache-Control', 'Content-Length', 'Accept-Ranges']) {
+    const value = response.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  return new Response(response.body, { status: response.status, headers });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const target = url.searchParams.get('url');
+
+    // `/?url=...` is the proxy contract the client already uses.
+    if (target && (url.pathname === '/' || url.pathname === '/proxy')) {
+      return proxy(request, target);
+    }
+
+    if (env && env.ASSETS) {
+      const asset = await env.ASSETS.fetch(request);
+      if (asset.status !== 404) return asset;
+      // The client router owns paths like /manga/abc, so fall back to the shell.
+      return env.ASSETS.fetch(new URL('/', request.url).toString());
+    }
+
+    return new Response('Not found', { status: 404 });
+  },
+};
