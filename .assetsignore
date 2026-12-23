@@ -1,0 +1,11 @@
+# Not part of the site: the deploy config and the docs.
+wrangler.jsonc
+.assetsignore
+README.md
+package.json
+android-twa
+screenshots
+icon-old.svg
+node_modules
+.git
+worker.js

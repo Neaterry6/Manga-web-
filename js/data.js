@@ -8,11 +8,14 @@
 (function () {
   "use strict";
 
+  // Paper and ink, not neon: each pair is one flat cover colour and the ink
+  // that reads on it. These are the offline sample covers, and they should
+  // look like the rest of the app rather than fight it.
   const PALETTES = [
-    ["#6366f1", "#0ea5e9"], ["#ec4899", "#8b5cf6"], ["#f59e0b", "#ef4444"],
-    ["#10b981", "#06b6d4"], ["#3b82f6", "#9333ea"], ["#f43f5e", "#fb923c"],
-    ["#14b8a6", "#6366f1"], ["#a855f7", "#ec4899"], ["#0ea5e9", "#22c55e"],
-    ["#eab308", "#f97316"]
+    ["#e8eef7", "#122040"], ["#f6e7e4", "#b3261f"], ["#efe9db", "#3c4a68"],
+    ["#e4efe8", "#1f5c3d"], ["#ece7f2", "#4b3a6b"], ["#f4e9dc", "#8a4b12"],
+    ["#e6eef0", "#1d4f5c"], ["#f2e8ee", "#7a2f4d"], ["#e9ece0", "#45521f"],
+    ["#f0e7e0", "#5a3a2a"]
   ];
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -30,24 +33,20 @@
     const p = PALETTES[idx % PALETTES.length];
     const initials = title.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
     const svg =
+      // A flat paper cover with ink type, a thin frame and ruled lines, like a
+      // manga jacket printed on the same stock as the app.
       `<svg xmlns='http://www.w3.org/2000/svg' width='512' height='728' viewBox='0 0 512 728'>
-        <defs>
-          <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
-            <stop offset='0' stop-color='${p[0]}'/><stop offset='1' stop-color='${p[1]}'/>
-          </linearGradient>
-          <radialGradient id='r' cx='0.3' cy='0.2' r='0.9'>
-            <stop offset='0' stop-color='rgba(255,255,255,.35)'/><stop offset='1' stop-color='rgba(255,255,255,0)'/>
-          </radialGradient>
-        </defs>
-        <rect width='512' height='728' fill='url(#g)'/>
-        <rect width='512' height='728' fill='url(#r)'/>
-        <g fill='rgba(0,0,0,.18)'>
-          <circle cx='430' cy='120' r='120'/><circle cx='90' cy='560' r='150'/>
+        <rect width='512' height='728' fill='${p[0]}'/>
+        <rect x='22' y='22' width='468' height='684' fill='none' stroke='${p[1]}' stroke-opacity='.35' stroke-width='2'/>
+        <g stroke='${p[1]}' stroke-opacity='.10' stroke-width='1'>
+          ${Array.from({ length: 18 }, (_, i) => `<line x1='22' y1='${60 + i * 36}' x2='490' y2='${60 + i * 36}'/>`).join('')}
         </g>
-        <text x='40' y='150' font-family='Sora, sans-serif' font-size='150' font-weight='800' fill='rgba(255,255,255,.92)'>${esc(initials)}</text>
-        <rect x='40' y='600' width='432' height='4' rx='2' fill='rgba(255,255,255,.5)'/>
-        <text x='40' y='660' font-family='Outfit, sans-serif' font-size='30' font-weight='700' fill='#fff'>${esc(title.length > 22 ? title.slice(0, 21) + "…" : title)}</text>
-        <text x='40' y='698' font-family='Outfit, sans-serif' font-size='20' fill='rgba(255,255,255,.8)'>MangaVerse</text>
+        <text x='44' y='180' font-family='Fredoka, Sora, sans-serif' font-size='146' font-weight='600' fill='${p[1]}'>${esc(initials)}</text>
+        <circle cx='432' cy='132' r='20' fill='#d32f27'/>
+        <text x='432' y='139' text-anchor='middle' font-family='Nunito, sans-serif' font-size='18' font-weight='800' fill='#faf8f3'>MV</text>
+        <rect x='44' y='596' width='120' height='5' fill='#d32f27'/>
+        <text x='44' y='652' font-family='Fredoka, Sora, sans-serif' font-size='32' font-weight='600' fill='${p[1]}'>${esc(title.length > 22 ? title.slice(0, 21) + "…" : title)}</text>
+        <text x='44' y='688' font-family='Caveat, cursive' font-size='26' fill='${p[1]}' fill-opacity='.75'>read it on MangaVerse</text>
       </svg>`;
     return svgUri(svg);
   }

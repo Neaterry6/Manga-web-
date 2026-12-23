@@ -1,0 +1,870 @@
+/* ============================================================================
+   MangaVerse: the paper redesign
+   ----------------------------------------------------------------------------
+   Loaded last, on purpose. It re-skins the app without touching a single class
+   name the JavaScript depends on, so the 9,000 lines of behaviour stay exactly
+   as they are and only the look changes.
+
+   Direction: warm paper with ruled lines, navy ink, white slips that cast a soft
+   shadow, one red accent, and hand-written notes in the margins. Dark mode is
+   the same design at night: deep ink paper, cream text, the same red.
+   ========================================================================== */
+
+:root {
+  /* The paper palette, as tokens (light). */
+  --ink: #122040;
+  --ink-soft: #3c4a68;
+  --paper: #faf8f3;
+  --paper-2: #f3f0e7;
+  --white: #fff;
+  --red: #d32f27;
+  --red-dark: #b3261f;
+  --line: #e3ddcf;
+  --rule: #4a74be21;
+  --shadow-slip: 0 18px 40px #12204029, 0 3px 8px #1220401a;
+  --shadow-soft: 0 2px 10px #12204010;
+
+  --font-display: "Fredoka", "Nunito", sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  /* Remap the app's own tokens, so every existing rule follows. */
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --surface: var(--white);
+  --surface-2: var(--paper-2);
+  --glass: #ffffffb8;
+  --glass-border: var(--line);
+  --text: var(--ink);
+  --text-dim: var(--ink-soft);
+  --text-faint: #8a97b5;
+  --accent: var(--red);
+  --accent-2: #4a74be;
+  --accent-pink: var(--red);
+  --good: #1f7a4d;
+  --warn: #b45309;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: var(--shadow-slip);
+
+  /* The mobile layer's tokens too, or its media queries would repaint the app
+     navy on phones. */
+  --ref-bg: var(--paper);
+  --ref-surface: var(--white);
+  --ref-line: var(--line);
+  --ref-teal: var(--red);
+  --ref-teal-2: var(--red-dark);
+  --ref-txt: var(--ink);
+  --ref-txt-dim: var(--ink-soft);
+  --ref-badge: var(--red);
+
+  /* Social/chat tokens. */
+  --cy: var(--red);
+  --cy-deep: var(--red-dark);
+  --social-bg-top: var(--paper);
+  --social-bg-bot: var(--paper);
+  --glass-card: #ffffffd9;
+  --glass-line: var(--line);
+  --muted: #8a97b5;
+}
+
+/* Night: ink paper, cream text. Same shape, same red. */
+[data-theme="dark"],
+body.theme-dark {
+  --ink: #f2efe6;
+  --ink-soft: #c9d2e4;
+  --paper: #0f1626;
+  --paper-2: #151e31;
+  --white: #182238;
+  --line: #26314a;
+  --rule: #ffffff10;
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --surface: var(--white);
+  --surface-2: var(--paper-2);
+  --glass: #182238b8;
+  --glass-border: var(--line);
+  --text: var(--ink);
+  --text-dim: var(--ink-soft);
+  --text-faint: #8b98b3;
+  --ref-bg: var(--paper);
+  --ref-surface: var(--white);
+  --ref-line: var(--line);
+  --ref-txt: var(--ink);
+  --ref-txt-dim: var(--ink-soft);
+  --social-bg-top: var(--paper);
+  --social-bg-bot: var(--paper);
+  --glass-card: #182238d9;
+  --glass-line: var(--line);
+  --muted: #8b98b3;
+}
+
+/* --------------------------------------------------------------- the page */
+
+html {
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* The ruled paper, every 36px, exactly as the reference draws it. */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--rule) 35px,
+    var(--rule) 36px
+  );
+  background-attachment: fixed;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The old animated background was the whole visual identity of the dark theme,
+   and it fights the paper. Hidden, not deleted, so nothing depends on it. */
+.bg-aurora,
+.bg-grid,
+.hero-glow {
+  display: none !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+/* A hand-written note, for asides and the brand's second half. */
+.brand-text .accent,
+.hero-kicker,
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--red);
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+/* Keyboard users get a ring they can actually see. */
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a {
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.nav {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: none;
+}
+
+.nav-inner {
+  gap: 18px;
+}
+
+.brand {
+  gap: 10px;
+  color: var(--ink);
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.brand-mark svg {
+  display: block;
+}
+
+.brand-text {
+  font-family: var(--font-hand);
+  font-size: 29px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.brand-text .accent {
+  font-family: var(--font-hand);
+  color: var(--red);
+  font-size: 29px;
+}
+
+.nav-search {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  color: var(--ink-soft);
+}
+
+.nav-search input {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav-search input::placeholder {
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+.nav-search kbd {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  border-radius: 5px;
+}
+
+.nav-link {
+  color: var(--ink-soft);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav-link-adult {
+  color: var(--red);
+}
+
+.lang-control {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.lang-control select {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------- buttons */
+
+.btn {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+
+.btn:hover {
+  border-color: var(--ink-soft);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 8px 20px #12204026;
+}
+
+.btn-primary:hover {
+  background: #1b2f5c;
+  border-color: #1b2f5c;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-soft);
+}
+
+.btn-ghost:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.icon-btn {
+  border-radius: 999px;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+}
+
+.icon-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* -------------------------------------------------------------- the cards */
+
+/*
+ * Cards are white slips on the ruled paper: a 6px radius, a hairline, and the
+ * reference's soft two-layer shadow. No glass, no glow.
+ */
+.card,
+.post-card,
+.continue-card,
+.bot-card,
+.docs-card,
+.admin-card,
+.edit-card,
+.composer-card,
+.suggest-card,
+.boost-card,
+.api-block,
+.leaderboard-box,
+.chart-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-slip);
+  color: var(--ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.card:hover {
+  border-color: var(--line);
+  transform: none;
+}
+
+.card-cover {
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.card-meta,
+.card-author,
+.card-tags {
+  color: var(--ink-soft);
+}
+
+.card-overlay {
+  background: linear-gradient(transparent, #122040cc);
+}
+
+/* The grid of titles: a little more air, so the slips read as separate. */
+.grid {
+  gap: 18px;
+}
+
+/* ------------------------------------------------------------------- chips */
+
+.chip,
+.badge,
+.tag,
+.genre-chips button,
+.filters button {
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.chip.active,
+.chip:hover,
+.badge {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.badge-adult {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+.badge-ongoing {
+  background: #e8f4ec;
+  color: #1f7a4d;
+  border-color: #bfe0cc;
+}
+
+/* ------------------------------------------------------------------- hero */
+
+.hero {
+  padding: 54px 0 34px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-sub {
+  color: var(--ink-soft);
+  font-size: 18px;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+.hero-cta .btn-primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 10px 22px #d32f2733;
+}
+
+.hero-cta .btn-primary:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+/* ------------------------------------------------------------ forms, auth */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input:not([type]),
+select,
+textarea {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 11px 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ink-soft);
+  background: var(--white);
+  outline: none;
+  box-shadow: 0 0 0 3px #4a74be26;
+}
+
+.auth-field label,
+.at-label {
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+.modal-overlay {
+  background: #122040a8;
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-slip);
+  color: var(--ink);
+}
+
+.auth-card {
+  background: var(--white);
+}
+
+.auth-header-icon {
+  background: var(--paper-2);
+  color: var(--red);
+  border-radius: 12px;
+}
+
+.auth-tabs {
+  background: var(--paper-2);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.auth-tab {
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+.auth-tab.active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-submit {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.auth-submit:hover {
+  background: var(--red-dark);
+}
+
+.auth-note,
+.auth-divider {
+  color: var(--ink-soft);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  background: var(--line);
+}
+
+/* ----------------------------------------------------------------- bottom */
+
+.bottom-nav {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px #1220400f;
+}
+
+.bn-item {
+  color: var(--ink-soft);
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.bn-item.active,
+.bn-item:hover {
+  color: var(--red);
+  background: transparent;
+}
+
+.bn-item.active i,
+.bn-item.active svg {
+  stroke: var(--red);
+}
+
+.bn-post {
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+}
+
+.bn-badge,
+.notif-badge {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------- chat & DMs */
+
+.bubble {
+  border-radius: 16px;
+  font-weight: 600;
+}
+
+.bubble-mine {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.bubble-theirs,
+.bubble-bot {
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.bubble-bot {
+  border-left: 3px solid var(--red);
+}
+
+.bubble-time,
+.bubble-sender {
+  color: var(--ink-soft);
+  opacity: .75;
+}
+
+.bubble-mine .bubble-time {
+  color: var(--paper);
+}
+
+.conv-row,
+.dm-peer,
+.chat-topbar,
+.dm-topbar {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.conv-row:hover,
+.conv-row.active {
+  background: var(--paper-2);
+}
+
+.conv-name,
+.dm-name {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.conv-preview,
+.dm-status,
+.conv-time {
+  color: var(--ink-soft);
+}
+
+.dm-thread,
+.chat-panel {
+  background: var(--paper);
+}
+
+.dm-composer,
+.thread-foot {
+  background: var(--white);
+  border-color: var(--line);
+}
+
+/* ------------------------------------------------------------------ reader */
+
+/*
+ * The reader's chrome follows the paper theme, but the pages themselves are
+ * left alone: they are someone else's artwork, and tinting them would be wrong.
+ */
+.reader-nav,
+.reader-progress,
+.reader-title,
+.reader-chapter-label,
+.reader-chapter-select {
+  color: var(--ink);
+}
+
+.reader-nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-progress {
+  background: var(--paper-2);
+}
+
+.reader-progress > * {
+  background: var(--red);
+}
+
+/* ------------------------------------------------------------------ toasts */
+
+.toasts {
+  z-index: 200;
+}
+
+.toast {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: var(--shadow-slip);
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.footer {
+  background: transparent;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.footer-brand,
+.footer-links a {
+  color: var(--ink-soft);
+}
+
+.footer-links a:hover {
+  color: var(--red);
+}
+
+.footer-note,
+.footer-copy {
+  color: var(--text-faint);
+}
+
+/* -------------------------------------------------------------- utilities */
+
+.empty,
+.empty-state {
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: #ffffff80;
+}
+
+.section-head h2,
+.chapters-head h2 {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------- responsive */
+
+/*
+ * One breakpoint at 860px, as the design system specifies, plus the app's own
+ * phone layout. The header keeps working down to 360px: the search field
+ * shrinks, the wordmark drops to its mark, and the burger takes over.
+ */
+@media (max-width: 860px) {
+  .nav-inner {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .brand-text {
+    font-size: 24px;
+  }
+
+  .hero {
+    padding: 30px 0 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(26px, 7vw, 38px);
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  .card {
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/*
+ * Below 480px the wordmark and the search field compete for the same row,
+ * and the field won: the brand was clipped under it. The mark alone is
+ * enough at that size, and the field keeps the room.
+ */
+@media (max-width: 480px) {
+  /*
+   * The mobile layer centres the brand absolutely, so it lands on top of the
+   * search control. Put it back in the flow and keep only the mark: at this
+   * width the wordmark has nowhere to go.
+   */
+  .brand {
+    position: static !important;
+    transform: none !important;
+    order: 1 !important;
+    flex: 0 0 auto !important;
+  }
+  .brand-text {
+    display: none !important;
+  }
+  .nav-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 12px;
+  }
+  .nav-inner {
+    gap: 8px;
+  }
+}
+
+/* Respect the system setting: no motion unless the person asked for it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printing gets the paper, without the chrome. */
+@media print {
+  .nav,
+  .bottom-nav,
+  .footer,
+  .toasts {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/*
+ * The wordmark, drawn rather than marked up.
+ *
+ * It was a span that the mobile stylesheet centred on top of the search
+ * control, and no override could reliably win. As generated content it
+ * simply does not exist below 481px, so there is nothing to overlap.
+ */
+@media (min-width: 481px) {
+  /* Mark first, then the word: ::before would otherwise sit before the mark. */
+  .brand { display: flex; align-items: center; }
+  .brand-mark { order: 1; }
+  .brand::before { order: 2; margin-left: 9px; }
+  .brand::after { order: 3; }
+  .brand::before {
+    content: "Manga";
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 29px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .brand::after {
+    content: "Verse";
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 29px;
+    line-height: 1;
+    color: var(--red);
+  }
+}

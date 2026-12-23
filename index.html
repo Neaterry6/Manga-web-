@@ -13,24 +13,47 @@
   <meta name="referrer" content="no-referrer" />
   <title>MangaVerse — Read Manga Online (Live + 18+)</title>
   <!-- v13: mobile reader theming, slide-in drawer + pull-to-refresh, feed suggested-users + Following/Trending/For You tabs, MangaBot own account (DM-able + @bot), bottom-nav-mobile-only guards -->
-  <meta name="description" content="MangaVerse — a modern manga reader. Browse a huge library, bookmark favorites, track your reading history, and read chapters in a clean vertical reader. Free, fast, dark-themed." />
-  <meta name="theme-color" content="#0b0b12" />
+  <meta name="description" content="MangaVerse: read manga online, keep a library, bookmark favorites and track your reading history in a clean vertical reader. Free, fast, on paper." />
+  <meta name="theme-color" content="#faf8f3" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MangaVerse — Read Manga Online" />
   <meta property="og:description" content="A modern, dark-themed manga reader with accounts, bookmarks, reading history and a clean vertical reader." />
   <meta property="og:site_name" content="MangaVerse" />
+  <meta property="og:url" content="https://manga.brokenvzn.de5.net/" />
+  <meta property="og:image" content="https://manga.brokenvzn.de5.net/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MangaVerse: a cursive wordmark on warm paper" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://manga.brokenvzn.de5.net/og-image.png" />
   <meta name="twitter:title" content="MangaVerse — Read Manga Online" />
   <meta name="twitter:description" content="A modern, dark-themed manga reader with accounts, bookmarks and a clean reader." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:wght@200..1000&family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
   <!-- v14 -->
-  <link rel="stylesheet" href="css/styles.css?v=18" />
-  <link rel="stylesheet" href="css/mobile-redesign.css?v=18" />
+  <link rel="stylesheet" href="css/styles.css?v=23" />
+  <link rel="stylesheet" href="css/mobile-redesign.css?v=23" />
+  <!-- v19: the paper redesign, loaded last so it re-skins everything -->
+  <link rel="stylesheet" href="css/paper.css?v=24" />
+  <style>
+    /*
+     * Phone header, last in the cascade on purpose.
+     *
+     * The mobile layer centres the brand absolutely, so the wordmark landed on
+     * top of the search control. At this width only the mark fits, so hide the
+     * text and put the brand back in the flow.
+     */
+    @media (max-width: 480px) {
+      .nav .brand { position: static !important; transform: none !important; }
+      .nav .brand-text { display: none !important; }
+      .nav .brand-mark { width: 30px !important; height: 30px !important; }
+      .nav-search { flex: 1 1 auto !important; min-width: 0 !important; }
+    }
+  </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -45,8 +68,14 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#/" data-link>
-        <span class="brand-mark"><i data-lucide="book-open"></i></span>
-        <span class="brand-text">Manga<span class="accent">Verse</span></span>
+        <span class="brand-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <path d="M32 22c-4-3-9-4-14-3.4v22c5-.6 10 .4 14 3.4 4-3 9-4 14-3.4v-22c-5-.6-10 .4-14 3.4z" stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M32 22v19" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M23 27.5c2.2-.3 4.4 0 6 1M23 33c2.2-.3 4.4 0 6 1M41 27.5c-2.2-.3-4.4 0-6 1M41 33c-2.2-.3-4.4 0-6 1" stroke="#4a74be" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="46.5" cy="17.5" r="4.2" fill="var(--red)"/>
+        </svg>
+      </span>
       </a>
 
       <div class="nav-search" id="navSearch">

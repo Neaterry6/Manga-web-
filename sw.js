@@ -1,13 +1,17 @@
 /* ============================================================
    MangaVerse — Service Worker (offline cache + install)
    ============================================================ */
-const CACHE = "mv-cache-v1";
+// v2: the paper redesign. A new name makes the old cache get dropped on
+// activate, so returning visitors actually see the new UI instead of the
+// shell they cached months ago.
+const CACHE = "mv-cache-v2";
 const ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
   "/css/styles.css",
   "/css/mobile-redesign.css",
+  "/css/paper.css",
   "/js/api.js",
   "/js/app.js",
   "/js/auth.js",

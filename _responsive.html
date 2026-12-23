@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Responsive check</title>
+    <style>
+      body { margin: 0; font: 12px/1.3 system-ui, sans-serif; background: #333; color: #eee; display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; }
+      .col { display: flex; flex-direction: column; gap: 4px; }
+      .label { font-weight: 700; padding-left: 4px; }
+      iframe { border: 0; background: #fff; border-radius: 8px; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- Each iframe gets a real viewport of its own width, so the media queries
+         inside it behave exactly as they would on that device. -->
+    <div class="col"><div class="label">360 · home</div><iframe src="/?v=24" width="360" height="740"></iframe></div>
+    <div class="col"><div class="label">390 · library</div><iframe src="/?v=24#/library" width="390" height="740"></iframe></div>
+    <div class="col"><div class="label">390 · feed</div><iframe src="/?v=24#/feed" width="390" height="740"></iframe></div>
+    <div class="col"><div class="label">768 · home</div><iframe src="/?v=24" width="768" height="740"></iframe></div>
+  </body>
+</html>

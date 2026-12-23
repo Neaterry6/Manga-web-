@@ -1,0 +1,11 @@
+{
+  // MangaVerse: the SPA is served as static assets, so there is no worker
+  // script at all (an assets-only deploy cannot declare a binding).
+  "name": "manga-verse",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": { "enabled": true }
+}

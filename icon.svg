@@ -1,32 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b131e"/>
-      <stop offset="100%" stop-color="#1a1a2e"/>
-    </linearGradient>
-    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00bcd4"/>
-      <stop offset="50%" stop-color="#6c5ce7"/>
-      <stop offset="100%" stop-color="#ff4d8d"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
-  <!-- Book icon -->
-  <g transform="translate(256,250)">
-    <!-- Left page -->
-    <path d="M-80-100h80v200h-80c-15 0-28-13-28-28v-144c0-15 13-28 28-28z" fill="url(#book)" opacity=".6"/>
-    <!-- Right page -->
-    <path d="M0-100h80v200h-80c-15 0-28-13-28-28v-144c0-15 13-28 28-28z" fill="url(#book)"/>
-    <!-- Spine -->
-    <rect x="-4" y="-100" width="8" height="200" fill="#fff" opacity=".15" rx="4"/>
-    <!-- Pages lines -->
-    <line x1="-55" y1="-50" x2="-12" y2="-50" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
-    <line x1="-55" y1="-20" x2="-12" y2="-20" stroke="#fff" stroke-width="3" opacity=".2" stroke-linecap="round"/>
-    <line x1="12" y1="-50" x2="55" y2="-50" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>
-    <line x1="12" y1="-20" x2="55" y2="-20" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
-    <!-- Star on cover -->
-    <polygon points="0,30 8,48 28,48 12,60 18,78 0,66 -18,78 -12,60 -28,48 -8,48" fill="#00e5ff" opacity=".8"/>
-  </g>
-  <!-- MV text -->
-  <text x="256" y="420" font-family="'Segoe UI','Helvetica Neue',sans-serif" font-size="64" font-weight="800" fill="#00bcd4" text-anchor="middle" letter-spacing="8">MV</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MangaVerse">
+  <!-- Paper tile, an open book drawn as two ink strokes, and a red seal dot. -->
+  <rect width="64" height="64" rx="14" fill="#faf8f3"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#e3ddcf" stroke-width="1.4"/>
+  <path d="M32 22c-4-3-9-4-14-3.4v22c5-.6 10 .4 14 3.4 4-3 9-4 14-3.4v-22c-5-.6-10 .4-14 3.4z"
+        fill="none" stroke="#122040" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M32 22v19" stroke="#122040" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M23 27.5c2.2-.3 4.4 0 6 1M23 33c2.2-.3 4.4 0 6 1M41 27.5c-2.2-.3-4.4 0-6 1M41 33c-2.2-.3-4.4 0-6 1"
+        fill="none" stroke="#4a74be" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="46.5" cy="17.5" r="4.2" fill="#d32f27"/>
+  <path d="M44.8 17.5h3.4" stroke="#faf8f3" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
