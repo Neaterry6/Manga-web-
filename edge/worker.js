@@ -94,10 +94,22 @@ export default {
     }
 
     if (env && env.ASSETS) {
+      // The APK is a binary: force a download instead of letting the phone
+      // decide to open (and try to install) it.
+      if (url.pathname.endsWith('.apk')) {
+        const file = await env.ASSETS.fetch(request);
+        if (file.status !== 404) {
+          const headers = new Headers(file.headers);
+          headers.set('Content-Type', 'application/vnd.android.package-archive');
+          headers.set('Content-Disposition', `attachment; filename="${url.pathname.split('/').pop()}"`);
+          return new Response(file.body, { status: file.status, headers });
+        }
+      }
+
       const asset = await env.ASSETS.fetch(request);
       if (asset.status !== 404) return asset;
       // The client router owns paths like /manga/abc, so fall back to the shell.
-      return env.ASSETS.fetch(new URL('/', request.url).toString());
+      return env.ASSETS.fetch(new URL('/index.html', request.url).toString());
     }
 
     return new Response('Not found', { status: 404 });

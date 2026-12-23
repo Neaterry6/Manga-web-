@@ -3,7 +3,7 @@
   "appName": "MangaVerse",
   "webDir": "www",
   "server": {
-    "url": "https://manga.brokenvzn.de5.net",
+    "url": "https://manga.brokenvzn.de5.net/?enter=1",
     "cleartext": false
   },
   "android": {

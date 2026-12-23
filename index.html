@@ -237,19 +237,23 @@
   <script src="js/social.js?v=18"></script>
   <script src="js/translate.js?v=18"></script>
   <script src="js/api.js?v=18"></script>
-  <script src="js/app.js?v=18"></script>
-
   <script>
-    // First visit and not signed in: show the landing page once per tab,
-    // then let them through to the app (or back out with the browser).
+    /*
+     * First screen: the landing page, not the app.
+     *
+     * It advertises what MangaVerse does and offers the APK. The app opens when
+     * the visitor chooses it (?enter=1), or straight away for a signed-in account.
+     */
     try {
       const signedIn = localStorage.getItem('mv_session');
-      if (!location.hash && !signedIn && !sessionStorage.getItem('mv_landing_seen')) {
-        sessionStorage.setItem('mv_landing_seen', '1');
+      const wantsApp = location.search.includes('enter=1') || location.hash;
+      if (!signedIn && !wantsApp && location.pathname === '/') {
         location.replace('/welcome');
       }
     } catch (e) { /* private mode: just show the app */ }
   </script>
+
+  <script src="js/app.js?v=18"></script>
 
 
   <!-- Service worker + install prompt -->
