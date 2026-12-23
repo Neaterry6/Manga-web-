@@ -1,0 +1,344 @@
+/*
+ * The WEBTOON-style skin.
+ *
+ * Tokens taken from webtoons.com's own stylesheet: white #fff, black #000, the
+ * green #00dc64, grey #8c8c8c, hairlines #e0e0e0 / #eaeaea, the secondary blue
+ * #3b6cef, body text #3c3c3c and #2f2f2f, and Kanit for display type.
+ *
+ * Loaded after paper.css, so it replaces the paper look. The class names are
+ * the app's own, so nothing in the 9,000 lines of JS has to change.
+ */
+
+:root {
+  --ink: #000;
+  --ink-soft: #3c3c3c;
+  --paper: #fff;
+  --paper-2: #f5f5f5;
+  --white: #fff;
+  --red: #00dc64;          /* the accent is WEBTOON green now */
+  --red-dark: #00c257;
+  --line: #e0e0e0;
+  --rule: transparent;
+  --muted: #8c8c8c;
+  --blue: #3b6cef;
+
+  --font-display: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hand: var(--font-body);
+
+  /* The app's own token names, remapped. */
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --surface: #fff;
+  --surface-2: var(--paper-2);
+  --glass: #fff;
+  --glass-border: var(--line);
+  --text: var(--ink);
+  --text-dim: var(--ink-soft);
+  --text-faint: var(--muted);
+  --accent: var(--red);
+  --accent-2: var(--blue);
+  --accent-pink: var(--red);
+  --good: #00dc64;
+  --warn: #ff9c00;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --shadow: 0 2px 10px #00000014;
+  --shadow-slip: 0 2px 10px #00000014;
+  --shadow-soft: 0 1px 4px #0000000f;
+  --ref-bg: #fff;
+  --ref-surface: #f5f5f5;
+  --ref-line: #e0e0e0;
+  --ref-teal: #00dc64;
+  --ref-teal-2: #00c257;
+  --ref-txt: #000;
+  --ref-txt-dim: #8c8c8c;
+  --ref-badge: #ff4040;
+}
+
+[data-theme='dark'] {
+  --ink: #f0f0f0;
+  --ink-soft: #b8b8b8;
+  --paper: #121212;
+  --paper-2: #1e1e1e;
+  --white: #1e1e1e;
+  --line: #2e2e2e;
+  --muted: #8c8c8c;
+  --bg: var(--paper);
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --glass: #1e1e1e;
+  --glass-border: var(--line);
+  --text: var(--ink);
+  --text-dim: var(--ink-soft);
+  --ref-bg: #121212;
+  --ref-surface: #1e1e1e;
+  --ref-line: #2e2e2e;
+  --ref-txt: #f0f0f0;
+  --ref-txt-dim: #b8b8b8;
+}
+
+/* No ruled paper: WEBTOON is a flat white page. */
+body {
+  background-image: none !important;
+  background-color: var(--paper) !important;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+h1, h2, h3, h4, .hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.nav {
+  background: #fff !important;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.nav-inner { height: 64px; gap: 20px; }
+
+.brand { color: #000; gap: 8px; }
+.brand-mark {
+  background: #00dc64 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px !important;
+  width: 34px !important; height: 34px !important;
+  display: grid; place-items: center;
+}
+.brand .word, .brand-text {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  font-size: 21px !important;
+  letter-spacing: -0.02em;
+  color: #000 !important;
+}
+.brand::before { content: "Toon" !important; }
+.brand::after { content: " Reader" !important; }
+.brand .accent { color: #000 !important; font-family: var(--font-display) !important; }
+
+/* Nav links read like WEBTOON's: small, uppercase, black. */
+.nav-link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #000;
+  border-radius: 0;
+  padding: 8px 4px;
+}
+.nav-link:hover { background: transparent; color: #00dc64; }
+.nav-link.active { background: transparent; color: #000; box-shadow: inset 0 -3px 0 #00dc64; border-radius: 0; }
+
+.nav-search {
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.nav-search input { color: #000; }
+.nav-search input::placeholder { color: #8c8c8c; }
+
+.btn {
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #000;
+}
+.btn-primary, .auth-submit, .hero-cta .btn-primary {
+  background: #00dc64 !important;
+  border-color: #00dc64 !important;
+  color: #000 !important;
+  font-weight: 700;
+}
+.btn-primary:hover, .auth-submit:hover { background: #00c257 !important; border-color: #00c257 !important; }
+.btn-ghost { background: transparent; border-color: transparent; }
+
+/* -------------------------------------------------------------------- hero */
+
+/* WEBTOON has no giant marketing hero: a compact title row, then content. */
+.hero {
+  padding: 22px 0 10px;
+  background: #fff;
+}
+.hero-glow, .hero-kicker { display: none !important; }
+.hero-title {
+  font-size: clamp(22px, 3vw, 30px) !important;
+  color: #000;
+  margin-bottom: 6px;
+}
+.hero-sub { color: #3c3c3c; font-size: 15px; max-width: 70ch; }
+.hero-cta { margin-top: 14px; }
+
+/* ------------------------------------------------------------- section head */
+
+.section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 14px; }
+.section-head h2, .chapters-head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+.section-head a { color: #8c8c8c; font-size: 13px; }
+
+/* -------------------------------------------------------------- card grid */
+
+/*
+ * Covers are portraits with square-ish corners and a hairline, and the title
+ * sits under them in two lines, like the WEBTOON originals grid.
+ */
+.grid { gap: 16px; }
+.card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  padding: 0;
+}
+.card:hover { transform: none; }
+.card-cover {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f5f5f5;
+}
+.card-cover img { aspect-ratio: 3 / 4; object-fit: cover; }
+.card-body { padding: 9px 1px 0; }
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: #000;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-meta, .card-author { color: #8c8c8c; font-size: 12.5px; }
+.card-tags, .card-overlay, .card-read { display: none; }
+
+/* Badges: WEBTOON's are tiny grey pills, and green only for UP. */
+.badge, .chip {
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+  background: #f5f5f5;
+  color: #3c3c3c;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 7px;
+}
+.badge-adult { background: #ff4040; border-color: #ff4040; color: #fff; }
+.badge-ongoing { background: #e9fbf0; border-color: #b8f0cd; color: #00873d; }
+
+/* -------------------------------------------------------- trending carousel */
+
+#trendingRow { gap: 14px; }
+#trendingRow a, #trendingRow .shelf-card { border-radius: 8px; }
+
+/* --------------------------------------------------------------- details */
+
+/*
+ * The title page, like the screenshot: a wide cover, the view count, the big
+ * title, the creator link, the synopsis, grey tag pills, then the green
+ * "Read Episode 1" button and the episode list.
+ */
+.detail-cover {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.detail-banner { height: 210px; border-radius: 8px; overflow: hidden; filter: saturate(1.05); }
+.detail-title, .detail h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 4.4vw, 40px);
+  letter-spacing: -0.02em;
+  color: #000;
+}
+.detail-author { color: #000; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.detail-desc { color: #3c3c3c; font-size: 15.5px; line-height: 1.6; }
+.detail-tags .chip, .genre-chips .chip {
+  background: #f0f0f0; border: 1px solid #f0f0f0; color: #3c3c3c; font-weight: 500;
+}
+.detail-actions .btn-primary, #readFirstBtn {
+  width: 100%;
+  height: 54px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 4px;
+  background: #00dc64;
+  border-color: #00dc64;
+  color: #000;
+}
+
+/* The episode list: a thumbnail, a title line, and a grey date. */
+.chapter-list { border-top: 1px solid var(--line); }
+.chapter-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.chapter-row:hover { background: #f7f7f7; }
+.chapter-row .ch-num { display: none; }
+.ch-title { font-family: var(--font-body); font-weight: 600; font-size: 15px; color: #000; }
+.chapters-head { border-bottom: 0; }
+
+/* ------------------------------------------------------------- bottom tabs */
+
+.bottom-nav {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: none;
+  height: 58px;
+}
+.bn-item { color: #8c8c8c; font-size: 10.5px; font-weight: 600; gap: 3px; }
+.bn-item.active, .bn-item:hover { color: #000; }
+.bn-item.active .bn-icon, .bn-item.active i { color: #00dc64; }
+.bn-post {
+  background: #00dc64 !important;
+  color: #000 !important;
+  border-radius: 50%;
+  width: 46px; height: 46px;
+  margin-top: -14px;
+  box-shadow: 0 4px 12px #00dc6433;
+}
+
+/* ------------------------------------------------------------------- misc */
+
+.modal { border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 12px 40px #00000026; }
+.auth-tabs { background: #f5f5f5; border-radius: 4px; }
+.auth-tab.active { background: #fff; color: #000; box-shadow: 0 1px 3px #0000001a; }
+.auth-submit { background: #00dc64; color: #000; border-color: #00dc64; }
+
+.toast { background: #2f2f2f; color: #fff; border-radius: 6px; }
+.empty { border: 0; background: transparent; color: #8c8c8c; }
+
+.reader-nav { border-radius: 0; }
+.reader-progress > * { background: #00dc64; }
+
+@media (max-width: 720px) {
+  .nav-inner { height: 56px; }
+  .brand .word { display: none; }
+  .hero { padding: 14px 0 6px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .card-title { font-size: 13px; }
+  .detail-banner { height: 150px; }
+}
+@media (max-width: 380px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,13 +1,18 @@
 {
-  "name": "mangaverse",
+  "name": "toon-reader",
   "version": "18.0.0",
-  "description": "MangaVerse — A modern manga reader SPA with MangaDex integration, social features, and Supabase sync",
+  "description": "Toon Reader: a manga, manhwa and webtoon reader with a library and sync.",
   "private": true,
   "scripts": {
     "dev": "python3 -m http.server 8080",
     "start": "npx serve ."
   },
-  "keywords": ["manga", "reader", "mangadex", "pwa"],
+  "keywords": [
+    "manga",
+    "reader",
+    "mangadex",
+    "pwa"
+  ],
   "author": "MangaVerse",
   "license": "MIT"
 }

@@ -1,7 +1,7 @@
 {
-  "name": "MangaVerse",
-  "short_name": "MangaVerse",
-  "description": "A modern manga reader: browse a huge library, bookmark favorites, track reading, and chat about it.",
+  "name": "Toon Reader",
+  "short_name": "Toon Reader",
+  "description": "Read manga, manhwa and webtoons, keep your library, and chat about them.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf8f3",

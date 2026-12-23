@@ -852,7 +852,7 @@ textarea:focus {
   .brand::before { order: 2; margin-left: 9px; }
   .brand::after { order: 3; }
   .brand::before {
-    content: "Manga";
+    content: "Toon";
     font-family: var(--font-hand);
     font-weight: 600;
     font-size: 29px;
@@ -860,7 +860,7 @@ textarea:focus {
     color: var(--ink);
   }
   .brand::after {
-    content: "Verse";
+    content: "Reader";
     font-family: var(--font-hand);
     font-weight: 600;
     font-size: 29px;

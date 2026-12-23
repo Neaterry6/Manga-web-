@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MangaVerse v18 -->
+<!-- Toon Reader v18 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -11,34 +11,36 @@
   <!-- MangaDex's image CDN serves a "view on mangadex.org" placeholder when
        it sees an external Referer. Sending no referrer returns the real art. -->
   <meta name="referrer" content="no-referrer" />
-  <title>MangaVerse — Read Manga Online (Live + 18+)</title>
+  <title>Toon Reader: manga, manhwa and anime</title>
   <!-- v13: mobile reader theming, slide-in drawer + pull-to-refresh, feed suggested-users + Following/Trending/For You tabs, MangaBot own account (DM-able + @bot), bottom-nav-mobile-only guards -->
-  <meta name="description" content="MangaVerse: read manga online, keep a library, bookmark favorites and track your reading history in a clean vertical reader. Free, fast, on paper." />
+  <meta name="description" content="Toon Reader: read manga online, keep a library, bookmark favorites and track your reading history in a clean vertical reader. Free, fast, on paper." />
   <meta name="theme-color" content="#faf8f3" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MangaVerse — Read Manga Online" />
+  <meta property="og:title" content="Toon Reader — Read Manga Online" />
   <meta property="og:description" content="A modern, dark-themed manga reader with accounts, bookmarks, reading history and a clean vertical reader." />
-  <meta property="og:site_name" content="MangaVerse" />
+  <meta property="og:site_name" content="Toon Reader" />
   <meta property="og:url" content="https://manga.brokenvzn.de5.net/" />
   <meta property="og:image" content="https://manga.brokenvzn.de5.net/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="MangaVerse: a cursive wordmark on warm paper" />
+  <meta property="og:image:alt" content="Toon Reader: a cursive wordmark on warm paper" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://manga.brokenvzn.de5.net/og-image.png" />
-  <meta name="twitter:title" content="MangaVerse — Read Manga Online" />
+  <meta name="twitter:title" content="Toon Reader — Read Manga Online" />
   <meta name="twitter:description" content="A modern, dark-themed manga reader with accounts, bookmarks and a clean reader." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:wght@200..1000&family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Nunito:wght@200..1000&display=swap" rel="stylesheet" />
   <!-- v14 -->
   <link rel="stylesheet" href="css/styles.css?v=23" />
   <link rel="stylesheet" href="css/mobile-redesign.css?v=23" />
   <!-- v19: the paper redesign, loaded last so it re-skins everything -->
   <link rel="stylesheet" href="css/paper.css?v=26" />
+  <!-- v20: the WEBTOON-style skin, loaded last so it wins -->
+  <link rel="stylesheet" href="css/webtoon.css?v=1" />
   <style>
     /*
      * Phone header, last in the cascade on purpose.
@@ -57,7 +59,7 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MangaVerse" />
+  <meta name="apple-mobile-web-app-title" content="Toon Reader" />
 </head>
 <body>
   <!-- Animated background -->
@@ -88,7 +90,6 @@
         <a href="#/" data-link class="nav-link"><i data-lucide="home"></i><span>Home</span></a>
         <a href="#/library" data-link class="nav-link"><i data-lucide="library"></i><span>Library</span></a>
         <a href="#/feed" data-link class="nav-link"><i data-lucide="rss"></i><span>Feed</span></a>
-        <a href="#/chat" data-link class="nav-link auth-only"><i data-lucide="message-circle"></i><span>Chat</span></a>
         <a href="#/bookmarks" data-link class="nav-link auth-only"><i data-lucide="bookmark"></i><span>Bookmarks</span></a>
         <a href="#/history" data-link class="nav-link auth-only"><i data-lucide="history"></i><span>History</span></a>
         <a href="#/adult" data-link class="nav-link nav-link-adult"><i data-lucide="flame"></i><span>18+</span></a>
@@ -121,7 +122,6 @@
     <a href="#/search" data-link class="bn-item" data-bn="/search"><i data-lucide="search"></i><span>Search</span></a>
     <a href="#/post" data-link class="bn-item bn-post" data-bn="/post"><i data-lucide="plus"></i><span>Post</span></a>
     <a href="#/notifications" data-link class="bn-item bn-notif" data-bn="/notifications"><i data-lucide="bell"></i><span class="bn-badge" id="bnNotifBadge" hidden>0</span><span>Alerts</span></a>
-    <a href="#/chat" data-link class="bn-item" data-bn="/chat"><i data-lucide="message-circle"></i><span>Chat</span></a>
     <a href="#/profile" data-link class="bn-item" data-bn="/profile"><i data-lucide="user"></i><span>Profile</span></a>
   </nav>
 
@@ -227,7 +227,7 @@
     /*
      * First screen: the landing page, not the app.
      *
-     * It advertises what MangaVerse does and offers the APK. The app opens when
+     * It advertises what Toon Reader does and offers the APK. The app opens when
      * the visitor chooses it (?enter=1), or straight away for a signed-in account.
      */
     try {
@@ -260,7 +260,7 @@
         const banner = document.createElement('div');
         banner.id = 'installBanner';
         banner.className = 'install-banner';
-        banner.innerHTML = '<div class="install-banner-inner"><div class="install-banner-icon"><i data-lucide="download"></i></div><div class="install-banner-text"><strong>Install MangaVerse</strong><span>Add to your home screen for the best experience</span></div><button class="btn btn-primary btn-sm" id="installBtn">Install</button><button class="btn btn-ghost btn-sm" id="installDismiss">Not now</button></div>';
+        banner.innerHTML = '<div class="install-banner-inner"><div class="install-banner-icon"><i data-lucide="download"></i></div><div class="install-banner-text"><strong>Install Toon Reader</strong><span>Add to your home screen for the best experience</span></div><button class="btn btn-primary btn-sm" id="installBtn">Install</button><button class="btn btn-ghost btn-sm" id="installDismiss">Not now</button></div>';
         document.body.appendChild(banner);
         banner.querySelector('#installBtn').addEventListener('click', () => {
           installPrompt.prompt();
@@ -285,7 +285,7 @@
       if (settingsCard && !document.getElementById('installSettingsBtn') && !localStorage.getItem('mv_install_dismissed')) {
         const installRow = document.createElement('div');
         installRow.className = 'settings-card';
-        installRow.innerHTML = '<h2><i data-lucide="smartphone"></i> Install App</h2><p class="muted">Add MangaVerse to your home screen for a full-screen app experience.</p><div class="settings-actions"><button class="btn btn-primary" id="installSettingsBtn"><i data-lucide="download"></i> Install App</button></div></div>';
+        installRow.innerHTML = '<h2><i data-lucide="smartphone"></i> Install App</h2><p class="muted">Add Toon Reader to your home screen for a full-screen app experience.</p><div class="settings-actions"><button class="btn btn-primary" id="installSettingsBtn"><i data-lucide="download"></i> Install App</button></div></div>';
         settingsCard.parentNode.insertBefore(installRow, settingsCard.nextSibling);
         document.getElementById('installSettingsBtn').addEventListener('click', () => {
           if (installPrompt) { installPrompt.prompt(); installPrompt.userChoice.then(() => { installPrompt = null; }); }
