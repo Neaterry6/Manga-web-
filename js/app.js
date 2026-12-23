@@ -8,6 +8,27 @@
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
+  /*
+   * What happens when a cover image fails.
+   *
+   * MangaDex's CDN serves a "view on mangadex" placeholder, or nothing, when it
+   * dislikes the Referer. So before accepting that, the same URL is retried
+   * through our worker (which forwards no Referer), and only then does the card
+   * fall back to the generated placeholder. One retry only: a second failure
+   * goes straight to the placeholder, so it cannot loop.
+   */
+  window.coverFallback = function coverFallback(img, title) {
+    try {
+      if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        img.src = 'https://manga.brokenvzn.de5.net/proxy?url=' + encodeURIComponent(img.src);
+        return;
+      }
+    } catch (e) { /* fall through to the placeholder */ }
+    img.onerror = null;
+    img.src = window.MangaData.cover(title || 'Manga', 0);
+  };
+
   /* ---------------- helpers ---------------- */
   function esc(s) {
     return String(s == null ? "" : s)
@@ -156,7 +177,7 @@
   function mangaCard(m) {
     return `<a class="card" href="#/manga/${encodeURIComponent(m.id)}" data-link>
       <div class="card-cover">
-        <img loading="lazy" src="${esc(m.cover)}" alt="${esc(m.title)} cover" onerror="this.onerror=null;this.src='${esc(window.MangaData.cover(m.title || 'Manga', 0))}'" />
+        <img loading="lazy" src="${esc(m.cover)}" alt="${esc(m.title)} cover" onerror="coverFallback(this, '${esc((m.title || 'Manga').replace(/'/g, ''))}')" />
         <div class="card-overlay">
           <span class="card-read"><i data-lucide="book-open"></i> Read</span>
         </div>
@@ -1104,7 +1125,7 @@
         <div class="detail-banner" style="background-image:url('${esc(m.cover)}')"></div>
         <div class="detail-main">
           <div class="detail-cover">
-            <img src="${esc(m.cover)}" alt="${esc(m.title)} cover" onerror="this.src='${esc(window.MangaData.cover(m.title, 0))}'" />
+            <img src="${esc(m.cover)}" alt="${esc(m.title)} cover" onerror="coverFallback(this, '${esc(String(m.title || 'Manga').replace(/'/g, ''))}')" />
           </div>
           <div class="detail-info">
             <div class="detail-badges">${statusBadge(m.status)}${adultBadge(m.contentRating)}${ratingStars(m.rating)}${m.year ? `<span class="muted">${esc(m.year)}</span>` : ""}</div>

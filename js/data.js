@@ -42,11 +42,8 @@
           ${Array.from({ length: 18 }, (_, i) => `<line x1='22' y1='${60 + i * 36}' x2='490' y2='${60 + i * 36}'/>`).join('')}
         </g>
         <text x='44' y='180' font-family='Fredoka, Sora, sans-serif' font-size='146' font-weight='600' fill='${p[1]}'>${esc(initials)}</text>
-        <circle cx='432' cy='132' r='20' fill='#d32f27'/>
-        <text x='432' y='139' text-anchor='middle' font-family='Nunito, sans-serif' font-size='18' font-weight='800' fill='#faf8f3'>MV</text>
         <rect x='44' y='596' width='120' height='5' fill='#d32f27'/>
         <text x='44' y='652' font-family='Fredoka, Sora, sans-serif' font-size='32' font-weight='600' fill='${p[1]}'>${esc(title.length > 22 ? title.slice(0, 21) + "…" : title)}</text>
-        <text x='44' y='688' font-family='Caveat, cursive' font-size='26' fill='${p[1]}' fill-opacity='.75'>read it on MangaVerse</text>
       </svg>`;
     return svgUri(svg);
   }
