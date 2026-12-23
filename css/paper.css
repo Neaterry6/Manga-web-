@@ -881,3 +881,90 @@ body.drawer-open .nav { z-index: 1300; }
 body.drawer-open .drawer-backdrop { z-index: 1200; }
 body.drawer-open .nav-mobile { z-index: 1250; }
 .nav-mobile a, .nav-mobile button { pointer-events: auto; }
+
+/* ------------------------------------------------------------------ reader */
+
+/*
+ * The reader's top bar had a hardcoded dark background from the old theme, so
+ * the same navigation rendered twice looked like two different bars: one dark
+ * at the top, one light at the bottom. Both follow the paper theme now.
+ */
+.reader-nav.top {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-color: var(--line);
+  backdrop-filter: blur(10px);
+}
+.reader-nav.top .btn,
+.reader-nav.top select {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.reader-nav .reader-chapter-select,
+.reader-nav select {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/*
+ * MangaBot's bubble was pale cyan with near-white text: unreadable. The
+ * earlier rules carry !important, so these have to as well, and they come
+ * later in the cascade.
+ */
+.bubble-bot,
+.msg.bot .bubble,
+.dm-msg.bot .msg-bubble {
+  background: #eef3fb !important;
+  border: 1px solid #cdd8e8 !important;
+  color: var(--ink) !important;
+}
+.bubble-bot .bubble-sender,
+.bubble-bot .bubble-time,
+.msg.bot .bubble .bubble-time {
+  color: var(--ink-soft) !important;
+}
+[data-theme='dark'] .bubble-bot,
+[data-theme='dark'] .msg.bot .bubble,
+[data-theme='dark'] .dm-msg.bot .msg-bubble {
+  background: #1c2740 !important;
+  border-color: #33405c !important;
+  color: var(--ink) !important;
+}
+.bot-tag {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+/* ------------------------------------------------------------------ header */
+
+/*
+ * On a phone the header's pieces overlapped: the icon row sat on top of the
+ * search button and the Sign In button. One row, no absolute positioning, and
+ * the actions keep their own space.
+ */
+@media (max-width: 720px) {
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: visible;
+  }
+  .nav .nav-links,
+  .nav .lang-control { display: none !important; }
+  .nav-search {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    width: auto !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    order: 2;
+  }
+  .nav-account { order: 3; flex: none; }
+  .nav-burger { order: 0; flex: none; }
+  .nav .brand { order: 1; flex: none; }
+}

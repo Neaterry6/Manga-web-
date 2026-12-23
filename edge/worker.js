@@ -18,6 +18,11 @@ const ALLOWED = [
   'api.mangadex.org',
   'uploads.mangadex.org',
   'mangadex.org',
+  // Chapter page images are served from a rotating CDN host like
+  // cmdxd98sb0x3yprd.mangadex.network, not from uploads.mangadex.org. Without
+  // this every page image was refused by the proxy and the reader sat on
+  // "Loading pages…".
+  'mangadex.network',
   // Comick: JSON API and its picture CDN.
   'api.comick.fun',
   'api.comick.io',
