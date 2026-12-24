@@ -12,7 +12,7 @@
  * proxy that someone else can point anywhere.
  */
 
-import { catalogue as toonCatalogue, series as toonSeries } from './webtoons.mjs';
+import { catalogue as toonCatalogue, series as toonSeries, episode as toonEpisode } from './webtoons.mjs';
 
 // Hosts the app legitimately needs. Add one only with a reason.
 const ALLOWED = [
@@ -111,13 +111,21 @@ export default {
      *   GET /api/toons?genre=romance   the series list, newest cached for 10 min
      *   GET /api/toons/series?url=…    one series: details and episodes
      */
-    if (url.pathname === '/api/toons' || url.pathname === '/api/toons/series') {
+    if (url.pathname === '/api/toons' || url.pathname === '/api/toons/series' || url.pathname === '/api/toons/episode') {
       const cors = { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' };
       try {
         if (url.pathname === '/api/toons/series') {
           const target = url.searchParams.get('url') || '';
           if (!target) return new Response(JSON.stringify({ ok: false, error: 'url is required' }), { status: 400, headers: cors });
           const data = await toonSeries(target);
+          return new Response(JSON.stringify({ ok: true, ...data }), { headers: cors });
+        }
+
+        // One episode's panels, so the app can read it without leaving.
+        if (url.pathname === '/api/toons/episode') {
+          const target = url.searchParams.get('url') || '';
+          if (!target) return new Response(JSON.stringify({ ok: false, error: 'url is required' }), { status: 400, headers: cors });
+          const data = await toonEpisode(target);
           return new Response(JSON.stringify({ ok: true, ...data }), { headers: cors });
         }
 

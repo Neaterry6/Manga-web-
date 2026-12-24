@@ -162,3 +162,57 @@ export async function series(url) {
     url: target,
   };
 }
+
+/**
+ * One episode, ready to read in the app.
+ *
+ * The viewer page carries every panel as an <img> on the WEBTOON CDN, in order:
+ *
+ *   .../Something_Episode_7__Final__0001.jpg?type=q90
+ *
+ * The page also has UI chrome and the "next episode" thumbnails, so those are
+ * filtered out (they are the `thumb_` files and the static icons). The panels
+ * themselves are what a reader wants, plus the neighbouring episode links so
+ * the app can page through without going back to the list.
+ */
+export async function episode(url) {
+  const target = String(url || '').startsWith('http') ? String(url) : BASE + String(url);
+  const res = await fetch(target, {
+    headers: {
+      'User-Agent': UA,
+      Accept: 'text/html',
+      Referer: 'https://www.webtoons.com/',
+    },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`WEBTOON answered ${res.status}`);
+  const html = await res.text();
+
+  const seen = new Set();
+  const panels = [];
+  const imgRe = /<img[^>]+src="(https:\/\/webtoon-phinf\.pstatic\.net[^"]+)"/g;
+  let m;
+  while ((m = imgRe.exec(html))) {
+    const src = m[1].replace(/&amp;/g, '&');
+    if (/transparency|\/thumb_|_thumb|logo|icon|btn_/i.test(src)) continue;
+    // The CDN repeats some panels; the order matters more than the count.
+    const key = src.split('?')[0];
+    if (seen.has(key)) continue;
+    seen.add(key);
+    panels.push(src);
+  }
+
+  const pick = (re) => {
+    const hit = html.match(re);
+    return hit ? hit[1].trim() : '';
+  };
+
+  return {
+    title: pick(/<h1[^>]*class="subj_episode"[^>]*>([\s\S]*?)<\/h1>/) || pick(/<meta property="og:title" content="([^"]+)"/),
+    series: pick(/<h1[^>]*class="subj"[^>]*>([\s\S]*?)<\/h1>/),
+    panels,
+    prev: pick(/<a[^>]+href="([^"]+)"[^>]*class="[^"]*pg_prev[^"]*"/),
+    next: pick(/<a[^>]+href="([^"]+)"[^>]*class="[^"]*pg_next[^"]*"/),
+    url: target,
+  };
+}
